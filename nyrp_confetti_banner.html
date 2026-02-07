@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYRP Giveaway Banner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #36393f;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .banner {
+            width: 800px;
+            height: 200px;
+            background: linear-gradient(135deg, #005a8d 0%, #0077B6 50%, #0096d6 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Diagonal stripes for depth */
+        .stripe {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(
+                    -45deg,
+                    transparent,
+                    transparent 50px,
+                    rgba(255, 255, 255, 0.02) 50px,
+                    rgba(255, 255, 255, 0.02) 100px
+                );
+        }
+
+        /* Confetti pieces - LOTS of them in different blue shades */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 4px;
+        }
+
+        /* Different blue shades */
+        .blue1 { background: #023e8a; }
+        .blue2 { background: #0077B6; }
+        .blue3 { background: #0096c7; }
+        .blue4 { background: #00b4d8; }
+        .blue5 { background: #48cae4; }
+        .blue6 { background: #90e0ef; }
+        .blue7 { background: #ade8f4; }
+        .blue8 { background: #caf0f8; }
+        .blue9 { background: #005f8d; }
+        .blue10 { background: #03598a; }
+
+        /* Top area confetti */
+        .c1 { top: 30px; left: 180px; transform: rotate(45deg); width: 12px; height: 5px; }
+        .c2 { top: 25px; left: 220px; transform: rotate(-30deg); width: 8px; }
+        .c3 { top: 35px; left: 260px; transform: rotate(60deg); width: 10px; }
+        .c4 { top: 20px; left: 300px; transform: rotate(-45deg); width: 9px; }
+        .c5 { top: 40px; left: 340px; transform: rotate(20deg); width: 11px; }
+        .c6 { top: 28px; left: 380px; transform: rotate(-55deg); width: 8px; height: 5px; }
+        .c7 { top: 32px; left: 420px; transform: rotate(35deg); width: 10px; }
+        .c8 { top: 38px; left: 460px; transform: rotate(-25deg); width: 12px; }
+        .c9 { top: 22px; left: 500px; transform: rotate(50deg); width: 9px; }
+        .c10 { top: 35px; left: 540px; transform: rotate(-40deg); width: 10px; height: 5px; }
+        .c11 { top: 26px; left: 580px; transform: rotate(15deg); width: 11px; }
+        .c12 { top: 42px; left: 620px; transform: rotate(-60deg); width: 8px; }
+
+        /* Around GIVEAWAY text - left side */
+        .c13 { top: 80px; left: 165px; transform: rotate(25deg); width: 10px; }
+        .c14 { top: 95px; left: 175px; transform: rotate(-35deg); width: 12px; height: 5px; }
+        .c15 { top: 110px; left: 168px; transform: rotate(55deg); width: 9px; }
+        .c16 { top: 125px; left: 180px; transform: rotate(-20deg); width: 11px; }
+        .c17 { top: 140px; left: 172px; transform: rotate(40deg); width: 8px; }
+        .c18 { top: 70px; left: 185px; transform: rotate(-50deg); width: 10px; height: 5px; }
+        .c19 { top: 150px; left: 190px; transform: rotate(30deg); width: 12px; }
+
+        /* Around GIVEAWAY text - right side */
+        .c20 { top: 75px; left: 650px; transform: rotate(-45deg); width: 10px; }
+        .c21 { top: 90px; left: 660px; transform: rotate(35deg); width: 11px; height: 5px; }
+        .c22 { top: 105px; left: 655px; transform: rotate(-25deg); width: 9px; }
+        .c23 { top: 120px; left: 665px; transform: rotate(50deg); width: 12px; }
+        .c24 { top: 135px; left: 658px; transform: rotate(-40deg); width: 8px; }
+        .c25 { top: 150px; left: 670px; transform: rotate(20deg); width: 10px; height: 5px; }
+        .c26 { top: 68px; left: 645px; transform: rotate(-55deg); width: 11px; }
+
+        /* Bottom area confetti */
+        .c27 { bottom: 25px; left: 190px; transform: rotate(40deg); width: 10px; }
+        .c28 { bottom: 30px; left: 230px; transform: rotate(-30deg); width: 12px; height: 5px; }
+        .c29 { bottom: 22px; left: 270px; transform: rotate(55deg); width: 9px; }
+        .c30 { bottom: 28px; left: 310px; transform: rotate(-45deg); width: 11px; }
+        .c31 { bottom: 32px; left: 350px; transform: rotate(25deg); width: 8px; }
+        .c32 { bottom: 26px; left: 390px; transform: rotate(-35deg); width: 10px; height: 5px; }
+        .c33 { bottom: 35px; left: 430px; transform: rotate(50deg); width: 12px; }
+        .c34 { bottom: 28px; left: 470px; transform: rotate(-20deg); width: 9px; }
+        .c35 { bottom: 24px; left: 510px; transform: rotate(45deg); width: 11px; }
+        .c36 { bottom: 30px; left: 550px; transform: rotate(-40deg); width: 8px; height: 5px; }
+        .c37 { bottom: 33px; left: 590px; transform: rotate(30deg); width: 10px; }
+        .c38 { bottom: 27px; left: 630px; transform: rotate(-50deg); width: 12px; }
+
+        /* Middle scattered confetti */
+        .c39 { top: 55px; left: 200px; transform: rotate(65deg); width: 9px; }
+        .c40 { top: 60px; left: 280px; transform: rotate(-15deg); width: 11px; height: 5px; }
+        .c41 { top: 52px; left: 360px; transform: rotate(35deg); width: 10px; }
+        .c42 { top: 58px; left: 440px; transform: rotate(-55deg); width: 8px; }
+        .c43 { top: 62px; left: 520px; transform: rotate(40deg); width: 12px; }
+        .c44 { top: 56px; left: 600px; transform: rotate(-30deg); width: 9px; height: 5px; }
+
+        .c45 { top: 155px; left: 220px; transform: rotate(20deg); width: 10px; }
+        .c46 { top: 158px; left: 300px; transform: rotate(-45deg); width: 11px; }
+        .c47 { top: 152px; left: 380px; transform: rotate(50deg); width: 8px; height: 5px; }
+        .c48 { top: 160px; left: 460px; transform: rotate(-25deg); width: 12px; }
+        .c49 { top: 154px; left: 540px; transform: rotate(35deg); width: 9px; }
+        .c50 { top: 162px; left: 620px; transform: rotate(-60deg); width: 10px; }
+
+        /* Extra scattered throughout */
+        .c51 { top: 85px; left: 240px; transform: rotate(45deg); width: 8px; }
+        .c52 { top: 100px; left: 320px; transform: rotate(-35deg); width: 11px; height: 5px; }
+        .c53 { top: 115px; left: 400px; transform: rotate(55deg); width: 9px; }
+        .c54 { top: 130px; left: 480px; transform: rotate(-20deg); width: 10px; }
+        .c55 { top: 145px; left: 560px; transform: rotate(40deg); width: 12px; }
+        .c56 { top: 88px; left: 640px; transform: rotate(-50deg); width: 8px; height: 5px; }
+
+        .c57 { top: 92px; left: 210px; transform: rotate(30deg); width: 11px; }
+        .c58 { top: 107px; left: 290px; transform: rotate(-40deg); width: 9px; }
+        .c59 { top: 122px; left: 370px; transform: rotate(25deg); width: 10px; height: 5px; }
+        .c60 { top: 137px; left: 450px; transform: rotate(-55deg); width: 12px; }
+
+        /* Extra LEFT SIDE confetti */
+        .c61 { top: 45px; left: 70px; transform: rotate(35deg); width: 10px; }
+        .c62 { top: 65px; left: 85px; transform: rotate(-45deg); width: 11px; height: 5px; }
+        .c63 { top: 80px; left: 65px; transform: rotate(55deg); width: 9px; }
+        .c64 { top: 95px; left: 78px; transform: rotate(-25deg); width: 12px; }
+        .c65 { top: 110px; left: 70px; transform: rotate(40deg); width: 8px; }
+        .c66 { top: 125px; left: 82px; transform: rotate(-50deg); width: 10px; height: 5px; }
+        .c67 { top: 140px; left: 75px; transform: rotate(30deg); width: 11px; }
+        .c68 { top: 155px; left: 68px; transform: rotate(-35deg); width: 9px; }
+        
+        .c69 { top: 50px; left: 105px; transform: rotate(50deg); width: 10px; }
+        .c70 { top: 70px; left: 120px; transform: rotate(-40deg); width: 12px; }
+        .c71 { top: 85px; left: 110px; transform: rotate(25deg); width: 8px; height: 5px; }
+        .c72 { top: 100px; left: 125px; transform: rotate(-55deg); width: 11px; }
+        .c73 { top: 115px; left: 115px; transform: rotate(45deg); width: 9px; }
+        .c74 { top: 130px; left: 122px; transform: rotate(-30deg); width: 10px; }
+        .c75 { top: 145px; left: 112px; transform: rotate(35deg); width: 12px; height: 5px; }
+        .c76 { top: 160px; left: 128px; transform: rotate(-45deg); width: 8px; }
+        
+        .c77 { top: 55px; left: 145px; transform: rotate(40deg); width: 11px; }
+        .c78 { top: 75px; left: 155px; transform: rotate(-35deg); width: 9px; }
+        .c79 { top: 90px; left: 148px; transform: rotate(55deg); width: 10px; height: 5px; }
+        .c80 { top: 105px; left: 158px; transform: rotate(-20deg); width: 12px; }
+        .c81 { top: 120px; left: 150px; transform: rotate(30deg); width: 8px; }
+        .c82 { top: 135px; left: 162px; transform: rotate(-50deg); width: 11px; }
+        .c83 { top: 150px; left: 152px; transform: rotate(45deg); width: 9px; height: 5px; }
+        .c84 { top: 165px; left: 145px; transform: rotate(-25deg); width: 10px; }
+
+        .c85 { top: 60px; left: 95px; transform: rotate(60deg); width: 9px; }
+        .c86 { top: 78px; left: 103px; transform: rotate(-42deg); width: 10px; }
+        .c87 { top: 92px; left: 88px; transform: rotate(33deg); width: 11px; height: 5px; }
+        .c88 { top: 108px; left: 98px; transform: rotate(-58deg); width: 8px; }
+        .c89 { top: 118px; left: 90px; transform: rotate(48deg); width: 12px; }
+        .c90 { top: 133px; left: 105px; transform: rotate(-38deg); width: 9px; }
+
+        /* Content */
+        .content {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 60px;
+        }
+
+        .nyrp-text {
+            font-size: 26px;
+            font-weight: 700;
+            color: #e8f4f8;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .giveaway-text {
+            font-size: 78px;
+            font-weight: 900;
+            color: white;
+            letter-spacing: 8px;
+            line-height: 0.9;
+            text-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.4),
+                0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Bottom accent line */
+        .accent-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, #003d5c, #005a8d, #0077B6);
+        }
+
+        /* Shine overlay */
+        .shine {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+        }
+    </style>
+</head>
+<body>
+    <div class="banner">
+        <!-- Background elements -->
+        <div class="stripe"></div>
+        <div class="shine"></div>
+
+        <!-- TONS of confetti in different blue shades -->
+        <div class="confetti c1 blue1"></div>
+        <div class="confetti c2 blue5"></div>
+        <div class="confetti c3 blue3"></div>
+        <div class="confetti c4 blue7"></div>
+        <div class="confetti c5 blue2"></div>
+        <div class="confetti c6 blue6"></div>
+        <div class="confetti c7 blue4"></div>
+        <div class="confetti c8 blue8"></div>
+        <div class="confetti c9 blue1"></div>
+        <div class="confetti c10 blue5"></div>
+        <div class="confetti c11 blue3"></div>
+        <div class="confetti c12 blue6"></div>
+
+        <div class="confetti c13 blue2"></div>
+        <div class="confetti c14 blue7"></div>
+        <div class="confetti c15 blue4"></div>
+        <div class="confetti c16 blue8"></div>
+        <div class="confetti c17 blue1"></div>
+        <div class="confetti c18 blue5"></div>
+        <div class="confetti c19 blue3"></div>
+
+        <div class="confetti c20 blue6"></div>
+        <div class="confetti c21 blue2"></div>
+        <div class="confetti c22 blue7"></div>
+        <div class="confetti c23 blue4"></div>
+        <div class="confetti c24 blue8"></div>
+        <div class="confetti c25 blue1"></div>
+        <div class="confetti c26 blue5"></div>
+
+        <div class="confetti c27 blue3"></div>
+        <div class="confetti c28 blue6"></div>
+        <div class="confetti c29 blue2"></div>
+        <div class="confetti c30 blue7"></div>
+        <div class="confetti c31 blue4"></div>
+        <div class="confetti c32 blue8"></div>
+        <div class="confetti c33 blue1"></div>
+        <div class="confetti c34 blue5"></div>
+        <div class="confetti c35 blue3"></div>
+        <div class="confetti c36 blue6"></div>
+        <div class="confetti c37 blue2"></div>
+        <div class="confetti c38 blue7"></div>
+
+        <div class="confetti c39 blue4"></div>
+        <div class="confetti c40 blue8"></div>
+        <div class="confetti c41 blue1"></div>
+        <div class="confetti c42 blue5"></div>
+        <div class="confetti c43 blue3"></div>
+        <div class="confetti c44 blue6"></div>
+
+        <div class="confetti c45 blue2"></div>
+        <div class="confetti c46 blue7"></div>
+        <div class="confetti c47 blue4"></div>
+        <div class="confetti c48 blue8"></div>
+        <div class="confetti c49 blue1"></div>
+        <div class="confetti c50 blue5"></div>
+
+        <div class="confetti c51 blue3"></div>
+        <div class="confetti c52 blue6"></div>
+        <div class="confetti c53 blue2"></div>
+        <div class="confetti c54 blue7"></div>
+        <div class="confetti c55 blue4"></div>
+        <div class="confetti c56 blue8"></div>
+
+        <div class="confetti c57 blue1"></div>
+        <div class="confetti c58 blue5"></div>
+        <div class="confetti c59 blue3"></div>
+        <div class="confetti c60 blue6"></div>
+
+        <!-- Left side heavy confetti -->
+        <div class="confetti c61 blue2"></div>
+        <div class="confetti c62 blue7"></div>
+        <div class="confetti c63 blue4"></div>
+        <div class="confetti c64 blue8"></div>
+        <div class="confetti c65 blue1"></div>
+        <div class="confetti c66 blue5"></div>
+        <div class="confetti c67 blue3"></div>
+        <div class="confetti c68 blue6"></div>
+
+        <div class="confetti c69 blue2"></div>
+        <div class="confetti c70 blue7"></div>
+        <div class="confetti c71 blue4"></div>
+        <div class="confetti c72 blue8"></div>
+        <div class="confetti c73 blue1"></div>
+        <div class="confetti c74 blue5"></div>
+        <div class="confetti c75 blue3"></div>
+        <div class="confetti c76 blue6"></div>
+
+        <div class="confetti c77 blue2"></div>
+        <div class="confetti c78 blue7"></div>
+        <div class="confetti c79 blue4"></div>
+        <div class="confetti c80 blue8"></div>
+        <div class="confetti c81 blue1"></div>
+        <div class="confetti c82 blue5"></div>
+        <div class="confetti c83 blue3"></div>
+        <div class="confetti c84 blue6"></div>
+
+        <div class="confetti c85 blue9"></div>
+        <div class="confetti c86 blue10"></div>
+        <div class="confetti c87 blue2"></div>
+        <div class="confetti c88 blue7"></div>
+        <div class="confetti c89 blue4"></div>
+        <div class="confetti c90 blue8"></div>
+
+        <!-- Text Content -->
+        <div class="content">
+            <div class="nyrp-text">NYRP</div>
+            <div class="giveaway-text">GIVEAWAY</div>
+        </div>
+
+        <!-- Bottom accent -->
+        <div class="accent-bottom"></div>
+    </div>
+</body>
+</html>
